@@ -16,7 +16,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const DRY = process.argv.includes("--dry");
 const TODAY = new Date().toISOString().slice(0, 10);
-const FILES = ["public/skor.html", "public/datorer.html", "public/galaxybook.html", "public/golf.html"];
+const FILES = ["public/skor.html", "public/datorer.html", "public/galaxybook.html", "public/golf.html", "public/wedgar.html"];
 
 /* Sidor som inte är en enskild produktsida — priset går inte att läsa säkert. */
 const SKIP = [
@@ -25,6 +25,7 @@ const SKIP = [
   /runnea\.com/,          // listar alla butikers priser för alla varianter på samma sida
   /out-of-bounds\.se/,    // flera kvalitetsklasser och packstorlekar på samma sida
   /par71\.de/,            // anger pris i euro, medan golfsidan lagrar kronor
+  /golfexperten\.dk/,     // anger pris i danska kronor, medan wedgesidan lagrar svenska
   /lakeballs\.de/,
 ];
 
@@ -246,10 +247,18 @@ async function run() {
       const match = line.match(/auto:"([^"]+)"/)?.[1];
       if (!match && SKIP.some(re => re.test(url))) { report.manual.push(label); continue; }
 
-      /* Två rader med samma länk (t.ex. medlemspris och ordinarie) går inte att skilja åt. */
-      if (!match && lines.filter(l => l.includes(`url:"${url}"`)).length > 1) {
-        report.manual.push(`${label} — flera rader delar samma länk`);
-        continue;
+      /* Två rader med samma länk (t.ex. medlemspris och ordinarie) går inte att skilja åt
+         — om de inte redan står på exakt samma pris. Så ser wedgesidan ut: alla loft på
+         en produktsida kostar lika mycket, och då är butikens enda pris rätt för alla. */
+      const delade = lines.filter(l => l.includes(`url:"${url}"`));
+      if (!match && delade.length > 1) {
+        const priser = new Set(
+          delade.map(l => l.match(/\b(?:price|priceEur|priceGbp|priceSek):\s*([\d.]+)/)?.[1]).filter(Boolean)
+        );
+        if (priser.size !== 1) {
+          report.manual.push(`${label} — flera rader delar samma länk och olika pris`);
+          continue;
+        }
       }
 
       const [, fieldName, currentRaw] = field;

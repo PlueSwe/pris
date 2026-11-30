@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Titleist Vokey SM11 — prisjämförelse wedgar</title>
+<style>
+  :root{
+    --bg:#f4f6fb; --panel:#ffffff; --panel2:#f0f3f9; --line:#e2e7f0;
+    --text:#1b2330; --muted:#5f6b7d; --accent:#2f6bff; --accent2:#7c5cff;
+    --good:#1c8c3b; --warn:#b9820a; --bad:#d23b34;
+    --shadow:0 6px 24px rgba(40,60,100,.10);
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    background:radial-gradient(1200px 600px at 10% -10%,#e8f6ec 0,var(--bg) 55%);color:var(--text);padding:28px 18px 70px}
+  .wrap{max-width:1080px;margin:0 auto}
+  h1{margin:0 0 4px;font-size:26px}
+  .sub{color:var(--muted);font-size:14px;margin:0}
+  .meta{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 22px}
+  .pill{background:var(--panel);border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:12.5px;color:var(--muted)}
+  .pill b{color:var(--text)}
+
+  .configs{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:20px}
+  .cfg{background:var(--panel);border:2px solid var(--line);border-radius:16px;padding:16px 14px;cursor:pointer;
+    box-shadow:var(--shadow);transition:transform .15s,border-color .15s;text-align:left}
+  .cfg:hover{transform:translateY(-3px)}
+  .cfg.active{border-color:var(--good);background:linear-gradient(180deg,#f3fbf5,#fff)}
+  .cfg .prod{font-size:11px;font-weight:800;letter-spacing:.7px;text-transform:uppercase;color:var(--good)}
+  .cfg .ram{font-size:19px;font-weight:820;letter-spacing:-.4px;margin:4px 0 2px}
+  .cfg .chip{font-size:12.5px;color:var(--muted)}
+  .cfg .from{font-size:13px;font-weight:700;margin-top:8px;color:var(--good)}
+
+  .banner{background:#fff8e6;border:1px solid #f0dcae;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:16px;line-height:1.55}
+
+  table{width:100%;border-collapse:separate;border-spacing:0;background:var(--panel);border:1px solid var(--line);
+    border-radius:14px;overflow:hidden;box-shadow:var(--shadow)}
+  thead th{font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);text-align:left;
+    padding:12px 14px;background:var(--panel2);border-bottom:1px solid var(--line)}
+  tbody td{padding:12px 14px;border-bottom:1px solid var(--line);font-size:13.5px;vertical-align:middle}
+  tbody tr:last-child td{border-bottom:none}
+  tbody tr:hover td{background:#eef2fb}
+  .rank{font-weight:700;color:var(--muted);width:30px}
+  .rank.first{color:#d8a200}
+  .shop{font-weight:600}
+  .spec{display:block;color:var(--muted);font-size:11.5px;font-weight:400}
+  .shoplink{text-decoration:none}
+  .shoplink .shop{color:var(--accent)}
+  .shoplink:hover .shop{text-decoration:underline}
+  .price{font-weight:750;white-space:nowrap}
+  .price .orig{display:block;font-weight:400;color:var(--muted);font-size:11.5px;text-decoration:line-through}
+  .camp{display:inline-block;background:#ffe9d6;color:#b45309;font-size:10px;font-weight:800;padding:2px 7px;border-radius:6px;letter-spacing:.3px;margin-top:3px}
+  .trend{display:block;font-size:11px;font-weight:600;margin-top:2px}
+  .trend.flat{color:var(--muted)} .trend.down{color:var(--good)} .trend.up{color:var(--bad)}
+  .tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 8px;border-radius:6px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+  .t-ok{background:rgba(28,140,59,.14);color:#1c8c3b}
+  .t-info{background:rgba(95,107,125,.14);color:#4a5568}
+  .t-warn{background:rgba(185,130,10,.16);color:#9a6b06}
+  .t-used{background:rgba(124,92,255,.15);color:#6a4bd1}
+  .t-out{background:rgba(210,59,52,.13);color:#d23b34}
+  a.go{color:var(--accent);text-decoration:none;font-weight:600;white-space:nowrap;font-size:13px}
+  a.go:hover{text-decoration:underline}
+  .cfgnote{font-size:12.5px;color:var(--muted);margin:14px 2px 0;line-height:1.55}
+  footer{margin-top:26px;color:var(--muted);font-size:12px;line-height:1.6}
+  @media(max-width:700px){.configs{grid-template-columns:repeat(2,1fr)};.hide-sm{display:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p style="margin:0 0 14px"><a href="index.html" style="color:#2f6bff;text-decoration:none;font-weight:600;font-size:14px">← Fyndguiden — start</a></p>
+  <h1>⛳ Titleist Vokey — prisjämförelse wedgar</h1>
+  <p class="sub">Pris <b>per klubba</b>, inkl. moms, högerhänt med stålskaft, hos butiker som levererar till Sverige. Välj loft nedan.</p>
+
+  <div class="meta">
+    <span class="pill">Priser senast uppdaterade <b>2026-11-30</b></span>
+    <span class="pill" title="Varje butik kontrolleras vid olika tillfällen">Lagerstatus kontrollerad <b>per loft</b></span>
+    <span class="pill">🟣 = SM10, föregående generation</span>
+  </div>
+
+  <div class="configs" id="configs"></div>
+  <div class="banner" id="banner"></div>
+
+  <table>
+    <thead><tr><th>#</th><th>Butik</th><th>Pris / klubba</th><th>Status</th><th class="hide-sm"></th></tr></thead>
+    <tbody id="rows"></tbody>
+  </table>
+  <p class="cfgnote" id="cfgnote"></p>
+
+  <footer>
+    <p><b>Så är listan gjord.</b> SM11 är 2026 års generation, lanserad i februari. SM10 är föregående generation och säljs ut billigare — samma byggsätt och samma sex slipningar, så det är den självklara prisjakten om du inte måste ha det senaste. Varje rad är kontrollerad på <b>just det loftet</b>, inte på butikens lägsta pris: en butik som har SM11 på 1 959 kr men bara i 60° står som beställningsvara på 48°. Priser i danska kronor och euro är omräknade med Europeiska centralbankens kurs den 30 november 2026 (1 € = 11,232 kr, 1 DKK = 1,503 kr) — din bank kan ge en annan kurs.</p>
+    <p><b>Butiker som inte kom med.</b> Golf House (DE) säljer SM11 för 186,15 € men anger ingen leverans till Sverige som gick att läsa, så den är utelämnad. Golfstore.se ger noll träffar på Vokey. Swegolf och Plikt Golf säljer bara bollar. Par71 (DE) finns med bara på 52°, som är det enda loftet butiken har i lager i högerhänt stål — 48° står som "nicht verfügbar" och 56°/60° finns bara i grafit och damutförande.</p>
+  </footer>
+</div>
+
+<script>
+const fmt = n => n.toLocaleString("sv-SE") + " kr";
+
+/* Kontrollerat för hand 2026-11-30, loft för loft, i varje butiks egen produktdata.
+   Golfexperten (DK) och Par71 (DE) anger pris i DKK respektive EUR; kronbeloppet
+   är omräknat med ECB:s kurs samma dag och läses därför inte om av nattroboten. */
+const configs = [
+  {
+    id:"l48", prod:"Vokey SM11", ram:"48°", chip:"gap · F-grind",
+    banner:"⚠️ <b>48° är det svåraste loftet att få tag på.</b> Bara <b>Dormy</b> har den hemma (2 299 kr). Golf Brothers säljer den 340 kr billigare men som beställningsvara med ungefär 20 dagars leveranstid, och Golfexperten i Danmark är slutsåld i alla tre finisher. SM10 gjordes aldrig i 48°, så här finns ingen billigare föregående generation att ta till.",
+    note:"48° är gapwedgen mellan pitchingwedge och 52° — den slås oftast fulla slag, och därför görs den bara i F-grind, den traditionella sulan för kvadratisk träffyta. Priserna gäller högerhänt med True Temper Dynamic Gold S200-skaft. Kontrollerat 2026-11-30.",
+    offers:[
+      {shop:"🇸🇪 Golf Brothers", spec:"SM11 Tour Chrome · 48°-10° F · stål S200", price:1959, orig:2590, camp:"−24 % Black Week", hist:[["2026-11-30",1959]], tag:["t-warn","beställning · ca 20 dagar"], url:"https://golfbrothers.se/titleist-sm11-tour-chrome-wedge-stal"},
+      {shop:"🇸🇪 Dormy Golf", spec:"SM11 Tour Chrome · 48°-10° F · stål · köp 2 få 20 %", price:2299, hist:[["2026-11-30",2299]], tag:["t-ok","i lager · 2 st"], url:"https://www.dormy.com/sv/golfklubbor/wedgar-chippers/wedgar/sm11-tour-chrome-05003a0b9"},
+      {shop:"🇩🇰 Golfexperten", spec:"SM11 · 48° · 1 099 DKK · slut i Chrome, Nickel och Jet Black", price:null, tag:["t-out","slutsåld"], url:"https://golfexperten.dk/products/titleist-26-sm11-chro-we-st-mrh"},
+      {shop:"🇩🇪 Par71 (levererar SE)", spec:"SM11 Tour Chrome · 48°-10° F · 189,99 € + 19,99 € frakt", price:null, tag:["t-out","nicht verfügbar"], url:"https://www.par71.de/titleist-vokey-design-sm11-tour-chrome-wedge-rechtshand-48.10-f.html"},
+    ]
+  },
+  {
+    id:"l52", prod:"Vokey SM11", ram:"52°", chip:"gap · F-grind",
+    banner:"💰 <b>Billigast av alla fyra loften.</b> <b>Golfexperten i Danmark</b> har SM11 för 1 099 DKK ≈ <b>1 652 kr</b> i två bouncelägen — 650 kr under Dormy för samma generation. Vill du hellre handla i Sverige är <b>All4Golf 1 699 kr</b> för föregående generation SM10 nästan lika billigt, och i dag gäller deras extrarabatt på 10 % med koden BLACK10, vilket tar priset till cirka 1 529 kr.",
+    note:"52° är den mest sålda gapwedgen och finns därför i flest varianter. Golfexperten anger fraktkostnaden till Sverige först i kassan — butiken skriver att Sverige kan väljas direkt där, men publicerar bara sina danska fraktpriser (69 DKK hem, 49 DKK till paketshop). All4Golfs rabattkod BLACK10 gäller till och med 30 november. Kontrollerat 2026-11-30.",
+    offers:[
+      {shop:"🇩🇰 Golfexperten", spec:"SM11 Tour Chrome · 52°-08° F och 52°-12° F · 1 099 DKK", price:1652, hist:[["2026-11-30",1652]], tag:["t-ok","i lager · 2 varianter"], url:"https://golfexperten.dk/products/titleist-26-sm11-chro-we-st-mrh"},
+      {shop:"🇸🇪 Golf Brothers", spec:"SM11 Tour Chrome · 52°-08° F · grafit Mitsubishi MMT", price:1959, orig:2590, camp:"−24 % Black Week", hist:[["2026-11-30",1959]], tag:["t-ok","i lager · 1 st"], url:"https://golfbrothers.se/titleist-sm11-tour-chrome-wedge-grafit"},
+      {shop:"🇩🇪 Par71 (levererar SE)", spec:"SM11 Tour Chrome · 52°-08° F · 189,99 € + 19,99 € frakt", price:2134, hist:[["2026-11-30",2134]], tag:["t-ok","i lager · EU"], url:"https://www.par71.de/titleist-vokey-design-sm11-tour-chrome-wedge-rechtshand-52.08-f.html"},
+      {shop:"🇸🇪 All4Golf (levererar SE)", spec:"SM11 Nickel · 52° · stål S200 · 10 % extra med BLACK10", price:2179, orig:2399, camp:"−9 %", hist:[["2026-11-30",2179]], tag:["t-warn","endast ett fåtal kvar"], url:"https://www.all4golf.com/se/titleist-wedge-sm11-nickel-5137043"},
+      {shop:"🇸🇪 Dormy Golf", spec:"SM11 Tour Chrome · 52°-08° F och 52°-12° F · stål", price:2299, hist:[["2026-11-30",2299]], tag:["t-ok","i lager · 21 st"], url:"https://www.dormy.com/sv/golfklubbor/wedgar-chippers/wedgar/sm11-tour-chrome-05003a0b9"},
+    ],
+    altTitle:"Föregående generation (SM10) — samma slipningar, lägre pris",
+    altOffers:[
+      {shop:"🇸🇪 All4Golf (levererar SE)", spec:"SM10 Tour Chrome · 52° · stål · 10 % extra med BLACK10 t.o.m. 30/11", price:1699, orig:2199, camp:"−23 %", hist:[["2026-11-30",1699]], tag:["t-used","SM10 · i lager"], url:"https://www.all4golf.com/se/titleist-wedge-sm10-tour-chrome-5077297"},
+      {shop:"🇸🇪 Dormy Golf", spec:"SM10 Tour Chrome · 52°-08° F · stål", price:1799, orig:2199, camp:"−18 %", hist:[["2026-11-30",1799]], tag:["t-used","SM10 · i lager · 38 st"], url:"https://www.dormy.com/sv/golfklubbor/wedgar-chippers/wedgar/sm10-tour-chrome-05003a0b7"},
+    ]
+  },
+  {
+    id:"l56", prod:"Vokey SM11", ram:"56°", chip:"sand · M/S/D/F-grind",
+    banner:"💰 <b>Bäst utbud av alla fyra loften.</b> <b>Golfexperten 1 652 kr</b> är billigast på SM11 och har tre sulslipningar i lager. Jagar du pris är <b>Dormys SM10 för 1 799 kr</b> det tryggaste köpet — butiken har 143 exemplar kvar i två slipningar, så du kan välja sula i stället för att ta det som råkar finnas.",
+    note:"56° är sandwedgen och den wedge där sulslipningen spelar störst roll: M-grind för öppen träffyta och mjuka underlag, S-grind för fulla slag, D-grind för brant anfallsvinkel och F-grind för de rakaste slagen. Golfexperten har 56°-08 M, 56°-12 D och 56°-14 F, Dormy har alla fyra. Kontrollerat 2026-11-30.",
+    offers:[
+      {shop:"🇩🇰 Golfexperten", spec:"SM11 Tour Chrome · 56°-08 M, 56°-12 D, 56°-14 F · 1 099 DKK", price:1652, hist:[["2026-11-30",1652]], tag:["t-ok","i lager · 3 varianter"], url:"https://golfexperten.dk/products/titleist-26-sm11-chro-we-st-mrh"},
+      {shop:"🇸🇪 Golf Brothers", spec:"SM11 Nickel · 56°-08° M och 56°-14° F · stål S200", price:1959, orig:2590, camp:"−24 % Black Week", hist:[["2026-11-30",1959]], tag:["t-ok","i lager · 2 st"], url:"https://golfbrothers.se/titleist-sm11-nickel-wedge-stal"},
+      {shop:"🇸🇪 All4Golf (levererar SE)", spec:"SM11 Nickel · 56° · stål S200 · 10 % extra med BLACK10", price:2179, orig:2399, camp:"−9 %", hist:[["2026-11-30",2179]], tag:["t-warn","endast ett fåtal kvar"], url:"https://www.all4golf.com/se/titleist-wedge-sm11-nickel-5137043"},
+      {shop:"🇸🇪 Dormy Golf", spec:"SM11 Tour Chrome · 56° i D-, F-, M- och S-grind · stål", price:2299, hist:[["2026-11-30",2299]], tag:["t-ok","i lager · 19 st"], url:"https://www.dormy.com/sv/golfklubbor/wedgar-chippers/wedgar/sm11-tour-chrome-05003a0b9"},
+    ],
+    altTitle:"Föregående generation (SM10) — samma slipningar, lägre pris",
+    altOffers:[
+      {shop:"🇸🇪 All4Golf (levererar SE)", spec:"SM10 Tour Chrome · 56° · stål · 10 % extra med BLACK10 t.o.m. 30/11", price:1699, orig:2199, camp:"−23 %", hist:[["2026-11-30",1699]], tag:["t-used","SM10 · i lager"], url:"https://www.all4golf.com/se/titleist-wedge-sm10-tour-chrome-5077297"},
+      {shop:"🇸🇪 Dormy Golf", spec:"SM10 Tour Chrome · 56°-08 M (116 st) och 56°-10 S (27 st)", price:1799, orig:2199, camp:"−18 %", hist:[["2026-11-30",1799]], tag:["t-used","SM10 · i lager · 143 st"], url:"https://www.dormy.com/sv/golfklubbor/wedgar-chippers/wedgar/sm10-tour-chrome-05003a0b7"},
+    ]
+  },
+  {
+    id:"l60", prod:"Vokey SM11", ram:"60°", chip:"lob · T/K/D/M/S-grind",
+    banner:"💰 <b>Golfexperten 1 652 kr</b> är billigast även här, med fyra slipningar i lager. I Sverige är <b>Golf Brothers 1 959 kr</b> billigast med varan hemma — men bara ett exemplar av varje slipning. Dormys SM10 är slut i webblagret i 60°, så här finns ingen billig föregående generation.",
+    note:"60° är lobwedgen för höga, korta slag runt green. T-grind har den smalaste sulan och kräver ren träff, K-grind den bredaste och är mest förlåtande ur bunker. Golfexperten har 60°-04 T, 60°-06 K, 60°-12 D och 60°-12 K; Golf Brothers har 60°-08 M och 60°-10 S i lager. Kontrollerat 2026-11-30.",
+    offers:[
+      {shop:"🇩🇰 Golfexperten", spec:"SM11 Tour Chrome · 60° i T-, K- och D-grind · 1 099 DKK", price:1652, hist:[["2026-11-30",1652]], tag:["t-ok","i lager · 4 varianter"], url:"https://golfexperten.dk/products/titleist-26-sm11-chro-we-st-mrh"},
+      {shop:"🇸🇪 Golf Brothers", spec:"SM11 Tour Chrome · 60°-08° M och 60°-10° S · stål S200", price:1959, orig:2590, camp:"−24 % Black Week", hist:[["2026-11-30",1959]], tag:["t-ok","i lager · 2 st"], url:"https://golfbrothers.se/titleist-sm11-tour-chrome-wedge-stal"},
+      {shop:"🇸🇪 All4Golf (levererar SE)", spec:"SM11 Nickel · 60° · stål S200 · 10 % extra med BLACK10", price:2179, orig:2399, camp:"−9 %", hist:[["2026-11-30",2179]], tag:["t-warn","endast ett fåtal kvar"], url:"https://www.all4golf.com/se/titleist-wedge-sm11-nickel-5137043"},
+      {shop:"🇸🇪 Dormy Golf", spec:"SM11 Tour Chrome · 60°-12° D och 60°-04° T · stål", price:2299, hist:[["2026-11-30",2299]], tag:["t-ok","i lager · 6 st"], url:"https://www.dormy.com/sv/golfklubbor/wedgar-chippers/wedgar/sm11-tour-chrome-05003a0b9"},
+    ],
+    altTitle:"Föregående generation (SM10) — samma slipningar, lägre pris",
+    altOffers:[
+      {shop:"🇸🇪 All4Golf (levererar SE)", spec:"SM10 Tour Chrome · 60° · stål · 10 % extra med BLACK10 t.o.m. 30/11", price:1699, orig:2199, camp:"−23 %", hist:[["2026-11-30",1699]], tag:["t-used","SM10 · i lager"], url:"https://www.all4golf.com/se/titleist-wedge-sm10-tour-chrome-5077297"},
+      {shop:"🇸🇪 Dormy Golf", spec:"SM10 Tour Chrome · 60° · sista pris 1 799 kr", price:null, tag:["t-out","slut i webblager"], url:"https://www.dormy.com/sv/golfklubbor/wedgar-chippers/wedgar/sm10-tour-chrome-05003a0b7"},
+    ]
+  },
+];
+
+let active = "l48";
+
+const trendHtml = o=>{
+  if(!o.hist || o.hist.length<2) return '';
+  const first=o.hist[0][1], last=o.hist[o.hist.length-1][1];
+  const pct=Math.round((last-first)/first*100);
+  const since=o.hist[0][0].slice(5).replace('-','/');
+  if(pct===0) return `<span class="trend flat">→ stabilt sedan ${since}</span>`;
+  return pct<0 ? `<span class="trend down">↘ ${pct} % sedan ${since}</span>`
+               : `<span class="trend up">↗ +${pct} % sedan ${since}</span>`;
+};
+
+function render(){
+  const cfgEl = document.getElementById("configs");
+  cfgEl.innerHTML = configs.map(c=>{
+    const alla = [...c.offers, ...(c.altOffers||[])].filter(o=>o.price);
+    const cheapest = alla.length?Math.min(...alla.map(o=>o.price)):null;
+    return `<button class="cfg ${c.id===active?'active':''}" data-id="${c.id}">
+      <div class="prod">${c.prod}</div>
+      <div class="ram">${c.ram}</div>
+      <div class="chip">${c.chip}</div>
+      <div class="from">${cheapest?'från '+fmt(cheapest):'—'}</div>
+    </button>`;
+  }).join("");
+  cfgEl.querySelectorAll(".cfg").forEach(b=>b.addEventListener("click",()=>{active=b.dataset.id;render();}));
+
+  const c = configs.find(x=>x.id===active);
+  const banner=document.getElementById("banner");
+  if(c.banner){ banner.style.display="block"; banner.innerHTML=c.banner; } else banner.style.display="none";
+
+  const rowHtml = (o,i)=>`
+    <tr>
+      <td class="rank ${i===0&&o.price?'first':''}">${o.price?i+1:'–'}</td>
+      <td><a class="shoplink" href="${o.url}" target="_blank" rel="noopener"><span class="shop">${o.shop}</span></a><span class="spec">${o.spec}</span></td>
+      <td class="price">${o.price?fmt(o.price):'se sida'}${o.orig?`<span class="orig">${fmt(o.orig)}</span>`:''}${o.camp?`<span class="camp">${o.camp}</span>`:''}${trendHtml(o)}</td>
+      <td><span class="tag ${o.tag[0]}">${o.tag[1]}</span></td>
+      <td class="hide-sm"><a class="go" href="${o.url}" target="_blank" rel="noopener">Öppna →</a></td>
+    </tr>`;
+
+  let html = [...c.offers].sort((a,b)=>(a.price??Infinity)-(b.price??Infinity)).map(rowHtml).join("");
+  if(c.altOffers && c.altOffers.length){
+    html += `<tr><td colspan="5" style="background:#faf7ff;font-size:11px;text-transform:uppercase;letter-spacing:.5px;color:#6a4bd1;font-weight:700;padding:8px 14px">${c.altTitle}</td></tr>`;
+    html += [...c.altOffers].sort((a,b)=>(a.price??Infinity)-(b.price??Infinity)).map(rowHtml).join("");
+  }
+  document.getElementById("rows").innerHTML = html;
+  document.getElementById("cfgnote").innerHTML = "ℹ️ " + c.note;
+}
+render();
+</script>
+</body>
+</html>
