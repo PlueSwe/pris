@@ -69,12 +69,13 @@
 <div class="wrap">
   <p style="margin:0 0 14px"><a href="index.html" style="color:#2f6bff;text-decoration:none;font-weight:600;font-size:14px">← Fyndguiden — start</a></p>
   <h1>⛳ Titleist Vokey — prisjämförelse wedgar</h1>
-  <p class="sub">Pris <b>per klubba</b>, inkl. moms, högerhänt med stålskaft, hos butiker som levererar till Sverige. Välj loft nedan.</p>
+  <p class="sub">Pris <b>per klubba</b>, inkl. moms, högerhänt med <b>stålskaft</b>, hos butiker som levererar till Sverige. Grafitskaft visas inte. Välj loft nedan.</p>
 
   <div class="meta">
     <span class="pill">Priser senast uppdaterade <b>2026-11-30</b></span>
     <span class="pill" title="Varje butik kontrolleras vid olika tillfällen">Lagerstatus kontrollerad <b>per loft</b></span>
     <span class="pill">🟣 = SM10, föregående generation</span>
+    <span class="pill">Endast <b>stålskaft</b></span>
   </div>
 
   <div class="configs" id="configs"></div>
@@ -87,8 +88,8 @@
   <p class="cfgnote" id="cfgnote"></p>
 
   <footer>
-    <p><b>Så är listan gjord.</b> SM11 är 2026 års generation, lanserad i februari. SM10 är föregående generation och säljs ut billigare — samma byggsätt och samma sex slipningar, så det är den självklara prisjakten om du inte måste ha det senaste. Varje rad är kontrollerad på <b>just det loftet</b>, inte på butikens lägsta pris: en butik som har SM11 på 1 959 kr men bara i 60° står som beställningsvara på 48°. Priser i danska kronor och euro är omräknade med Europeiska centralbankens kurs den 30 november 2026 (1 € = 11,232 kr, 1 DKK = 1,503 kr) — din bank kan ge en annan kurs.</p>
-    <p><b>Butiker som inte kom med.</b> Golf House (DE) säljer SM11 för 186,15 € men anger ingen leverans till Sverige som gick att läsa, så den är utelämnad. Golfstore.se ger noll träffar på Vokey. Swegolf och Plikt Golf säljer bara bollar. Par71 (DE) finns med bara på 52°, som är det enda loftet butiken har i lager i högerhänt stål — 48° står som "nicht verfügbar" och 56°/60° finns bara i grafit och damutförande.</p>
+    <p><b>Så är listan gjord.</b> SM11 är 2026 års generation, lanserad i februari. SM10 är föregående generation och säljs ut billigare — samma byggsätt och samma sex slipningar, så det är den självklara prisjakten om du inte måste ha det senaste. Varje rad är kontrollerad på <b>just det loftet</b>, inte på butikens lägsta pris: en butik som har SM11 på 1 959 kr men bara i 60° står som beställningsvara på 48°. Sidan visar bara <b>stålskaft</b> — grafitvarianterna är bortsorterade även när de är billigare eller är det enda butiken har hemma. Priser i danska kronor och euro är omräknade med Europeiska centralbankens kurs den 30 november 2026 (1 € = 11,232 kr, 1 DKK = 1,503 kr) — din bank kan ge en annan kurs.</p>
+    <p><b>Butiker som inte kom med.</b> Golf House (DE) säljer SM11 för 186,15 € men anger ingen leverans till Sverige som gick att läsa, så den är utelämnad. Golfstore.se ger noll träffar på Vokey. Swegolf och Plikt Golf säljer bara bollar. Par71 (DE) finns med bara på 52°, som är det enda loftet butiken har i lager i högerhänt stål — 48° står som "nicht verfügbar", och i 56° och 60° säljer butiken bara grafit och damutförande, som sidan inte listar.</p>
   </footer>
 </div>
 
@@ -113,10 +114,10 @@ const configs = [
   {
     id:"l52", prod:"Vokey SM11", ram:"52°", chip:"gap · F-grind",
     banner:"💰 <b>Billigast av alla fyra loften.</b> <b>Golfexperten i Danmark</b> har SM11 för 1 099 DKK ≈ <b>1 652 kr</b> i två bouncelägen — 650 kr under Dormy för samma generation. Vill du hellre handla i Sverige är <b>All4Golf 1 699 kr</b> för föregående generation SM10 nästan lika billigt, och i dag gäller deras extrarabatt på 10 % med koden BLACK10, vilket tar priset till cirka 1 529 kr.",
-    note:"52° är den mest sålda gapwedgen och finns därför i flest varianter. Golfexperten anger fraktkostnaden till Sverige först i kassan — butiken skriver att Sverige kan väljas direkt där, men publicerar bara sina danska fraktpriser (69 DKK hem, 49 DKK till paketshop). All4Golfs rabattkod BLACK10 gäller till och med 30 november. Kontrollerat 2026-11-30.",
+    note:"52° är den mest sålda gapwedgen och finns därför i flest varianter. Golf Brothers enda 52° som ligger på hyllan är en grafitvariant, som sidan inte visar — deras stålvariant är beställningsvara, så den svenska butik som faktiskt har SM11 i 52° med stålskaft hemma är Dormy. Golfexperten anger fraktkostnaden till Sverige först i kassan — butiken skriver att Sverige kan väljas direkt där, men publicerar bara sina danska fraktpriser (69 DKK hem, 49 DKK till paketshop). All4Golfs rabattkod BLACK10 gäller till och med 30 november. Kontrollerat 2026-11-30.",
     offers:[
       {shop:"🇩🇰 Golfexperten", spec:"SM11 Tour Chrome · 52°-08° F och 52°-12° F · 1 099 DKK", price:1652, hist:[["2026-11-30",1652]], tag:["t-ok","i lager · 2 varianter"], url:"https://golfexperten.dk/products/titleist-26-sm11-chro-we-st-mrh"},
-      {shop:"🇸🇪 Golf Brothers", spec:"SM11 Tour Chrome · 52°-08° F · grafit Mitsubishi MMT", price:1959, orig:2590, camp:"−24 % Black Week", hist:[["2026-11-30",1959]], tag:["t-ok","i lager · 1 st"], url:"https://golfbrothers.se/titleist-sm11-tour-chrome-wedge-grafit"},
+      {shop:"🇸🇪 Golf Brothers", spec:"SM11 Tour Chrome · 52°-12° F · stål S200", price:1959, orig:2590, camp:"−24 % Black Week", hist:[["2026-11-30",1959]], tag:["t-warn","beställning · ca 20 dagar"], url:"https://golfbrothers.se/titleist-sm11-tour-chrome-wedge-stal"},
       {shop:"🇩🇪 Par71 (levererar SE)", spec:"SM11 Tour Chrome · 52°-08° F · 189,99 € + 19,99 € frakt", price:2134, hist:[["2026-11-30",2134]], tag:["t-ok","i lager · EU"], url:"https://www.par71.de/titleist-vokey-design-sm11-tour-chrome-wedge-rechtshand-52.08-f.html"},
       {shop:"🇸🇪 All4Golf (levererar SE)", spec:"SM11 Nickel · 52° · stål S200 · 10 % extra med BLACK10", price:2179, orig:2399, camp:"−9 %", hist:[["2026-11-30",2179]], tag:["t-warn","endast ett fåtal kvar"], url:"https://www.all4golf.com/se/titleist-wedge-sm11-nickel-5137043"},
       {shop:"🇸🇪 Dormy Golf", spec:"SM11 Tour Chrome · 52°-08° F och 52°-12° F · stål", price:2299, hist:[["2026-11-30",2299]], tag:["t-ok","i lager · 21 st"], url:"https://www.dormy.com/sv/golfklubbor/wedgar-chippers/wedgar/sm11-tour-chrome-05003a0b9"},
