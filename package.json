@@ -5,7 +5,11 @@
   "type": "module",
   "description": "Prisjämförelse för löparskor & Mac-datorer (Fyndguiden)",
   "scripts": {
-    "deploy": "node scripts/deploy.mjs"
+    "deploy": "node scripts/deploy.mjs",
+    "priser": "node scripts/update-prices.mjs",
+    "lagerkontroll": "node scripts/lagerkontroll.mjs",
+    "granskning": "node scripts/granskning.mjs",
+    "kontroll": "node scripts/update-prices.mjs && node scripts/lagerkontroll.mjs && node scripts/granskning.mjs"
   },
   "dependencies": {
     "basic-ftp": "^5.0.5",

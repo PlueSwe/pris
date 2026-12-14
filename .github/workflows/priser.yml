@@ -37,6 +37,19 @@ jobs:
       - name: Läs om priserna hos butikerna
         run: node scripts/update-prices.mjs | tee rapport.txt
 
+      # Kontrollerar att varan finns i rätt storlek respektive loft, och
+      # rättar lagerstatusen på de rader där butiken säger något annat än
+      # sidan. Det här är kontrollen priset inte kan göra åt oss.
+      - name: Kontrollera lagret i rätt variant
+        if: always()
+        run: node scripts/lagerkontroll.mjs | tee -a rapport.txt
+
+      # Städar texten runt priset: utgångna kampanjer, ordinariepriser som
+      # priset hunnit ikapp, och startsidans siffror.
+      - name: Granska sidorna mot sina egna rader
+        if: always()
+        run: node scripts/granskning.mjs | tee -a rapport.txt
+
       - name: Visa rapporten i körningens sammanfattning
         if: always()
         run: |
@@ -44,14 +57,25 @@ jobs:
           cat rapport.txt >> "$GITHUB_STEP_SUMMARY"
           echo '```' >> "$GITHUB_STEP_SUMMARY"
 
+      # Rapporten sparas som artefakt, så att det går att se i efterhand
+      # vilka rader som stod på handkoll en viss dag.
+      - name: Spara rapporten
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: rapport-${{ github.run_number }}
+          path: rapport.txt
+          retention-days: 30
+
       - name: Committa ändrade priser
+        if: always()
         run: |
           rm -f rapport.txt
           if git diff --quiet -- public; then
-            echo "Inga prisändringar i dag."
+            echo "Inga ändringar i dag."
             exit 0
           fi
           git config user.name "PlueSwe"
           git config user.email "chilijoakim@gmail.com"
-          git commit -am "Daglig prisuppdatering $(date -u +%F)"
+          git commit -am "Daglig prisuppdatering och lagerkontroll $(date -u +%F)"
           git push
