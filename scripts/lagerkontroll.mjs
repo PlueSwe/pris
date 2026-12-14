@@ -107,9 +107,13 @@ function dormy(html) {
     läsningen stannar vid första upprepade storlek — där tar varans egen
     lista slut och nästa produkts börjar. */
 function shop4runners(html) {
-  const av = html.replace(/&quot;/g, '"').replace(/&#x7B;/g, "{").replace(/&#x7D;/g, "}")
-                 .replace(/&#x3A;/g, ":").replace(/&#x5B;/g, "[").replace(/&#x5D;/g, "]")
-                 .replace(/&#x20;/g, " ").replace(/&#x5C;/g, "\\").replace(/&#x2F;/g, "/");
+  /* Hämtad som rå HTML är attributet kodat en gång; hämtad genom webbläsaren
+     är det kodat en gång till. Två varv täcker båda. */
+  const avkoda = t => t.replace(/&amp;/g, "&").replace(/&quot;/g, '"')
+                       .replace(/&#x7B;/g, "{").replace(/&#x7D;/g, "}")
+                       .replace(/&#x3A;/g, ":").replace(/&#x5B;/g, "[").replace(/&#x5D;/g, "]")
+                       .replace(/&#x20;/g, " ").replace(/&#x5C;/g, "\\").replace(/&#x2F;/g, "/");
+  const av = avkoda(avkoda(html));
   const träffar = [...av.matchAll(/\{"id":"\d+","label":"([^"]+)","products":\[[^\]]*\],"isInStock":(true|false)\}/g)];
   if (!träffar.length) return null;
   const ut = [];

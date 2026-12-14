@@ -99,6 +99,12 @@ rapporteras under **KRÄVER ATT NÅGON SKRIVER OM TEXTEN**.
 Rapporten från alla tre steg ligger i körningens sammanfattning och sparas
 som artefakt i 30 dagar.
 
+Butiker som **inte** går att läsa per variant i dag, och alltså står på
+handkoll: 21run, SportsShoes, HOKA:s egna butiker och All4Golf. All4Golf visar
+sina loft med `data-cy="variant-label"`, men texten säger bara om loftet går
+att välja i *någon* kombination — inte om just vår kombination finns, så den
+läses medvetet inte automatiskt.
+
 ### Lägga till en butik i variantkontrollen
 
 Avläsarna i `scripts/lagerkontroll.mjs` väljs på värdnamn. En ny butik på en
