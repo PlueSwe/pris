@@ -26,17 +26,6 @@ const KORT = IDAG.slice(8) + "/" + IDAG.slice(5, 7);
    wedgesidan om ett loft per flik. */
 const VARIANT = {
   "public/skor.html": () => ({ namn: "41⅓", test: n => /41[\s.,]*(?:1\s*\/\s*3|⅓)/.test(n) }),
-  /* Wedgesidan gäller högerhänt med stålskaft. En vänsterhänt klubba i rätt
-     loft är fel vara, och butikernas variantlistor blandar båda — därför
-     räknas en variant bort så fort den säger vänster eller grafit. */
-  "public/wedgar.html": rad => {
-    const loft = (rad.grupp || "").replace(/^l/, "");
-    const fel = /vänster|venstre|links?h|left|\bLH\b|grafit|graphite/i;
-    return {
-      namn: loft + "° högerhänt",
-      test: n => !fel.test(n) && new RegExp(`(?:^|[^\\d])${loft}(?:[.,°\\s-]|$)`).test(n),
-    };
-  },
 };
 
 const rapport = { bekräftat: [], rättat: [], handkoll: [], miss: [] };

@@ -10,3 +10,6 @@ npm-debug.log*
 # Diverse
 .DS_Store
 Thumbs.db
+
+# Lokala körningsrapporter (hör till lagerkoll-grenen, inte sajten)
+data/

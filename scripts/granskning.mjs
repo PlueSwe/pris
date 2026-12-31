@@ -17,8 +17,7 @@ import { läsSida, billigast, köpbar, prisISek, kr } from "./sidmodell.mjs";
 
 const TORRKÖR = process.argv.includes("--torrkor");
 const IDAG = new Date();
-const SIDOR = ["public/skor.html", "public/datorer.html", "public/galaxybook.html",
-               "public/golf.html", "public/wedgar.html"];
+const SIDOR = ["public/skor.html", "public/datorer.html"];
 
 /* Kampanjord som bara gäller en viss vecka på året. Efter den veckan är
    ordet fel även om rabatten finns kvar. */
@@ -132,7 +131,9 @@ function granskaKontrolldatum() {
   const GRÄNS = 21;
   for (const fil of [...SIDOR, "public/index.html"]) {
     const text = readFileSync(fil, "utf8");
-    for (const m of text.matchAll(/(kontrollerad[et]?|genomgångna|genomgång)\b[^.<"]{0,30}?(\d{4}-\d{2}-\d{2}|\d{1,2}\s+(?:jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec))/gi)) {
+    /* Både "kontrollerad", "kontrollerade" och "kontrollerat" förekommer i
+       texterna — den första varianten ensam missade halva sidorna. */
+    for (const m of text.matchAll(/(kontrollera[dt]e?|genomgångna|genomgång)\b[^.<"]{0,30}?(\d{4}-\d{2}-\d{2}|\d{1,2}\s+(?:jan|feb|mar|apr|maj|jun|jul|aug|sep|okt|nov|dec))/gi)) {
       let datum;
       if (m[2].includes("-")) datum = new Date(m[2]);
       else {

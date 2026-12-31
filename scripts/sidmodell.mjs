@@ -12,7 +12,7 @@ import { readFileSync } from "node:fs";
 /** Rader vars tagg börjar så här går inte att köpa och räknas aldrig som billigast. */
 const EJ_KÖPBAR = ["t-out"];
 
-/** En rad i en konfigurationsbaserad sida (datorer, galaxybook, golf, wedgar). */
+/** En rad i en konfigurationsbaserad sida (datorer). */
 function läsKonfigSida(text) {
   const rader = text.split("\n");
   const ut = [];

@@ -16,7 +16,7 @@ import { readFileSync, writeFileSync } from "node:fs";
 
 const DRY = process.argv.includes("--dry");
 const TODAY = new Date().toISOString().slice(0, 10);
-const FILES = ["public/skor.html", "public/datorer.html", "public/galaxybook.html", "public/golf.html", "public/wedgar.html"];
+const FILES = ["public/skor.html", "public/datorer.html"];
 
 /* Sidor som inte är en enskild produktsida — priset går inte att läsa säkert. */
 const SKIP = [
@@ -99,7 +99,7 @@ function readOffers(html) {
   return offers.filter(o => Number.isFinite(o.price) && o.price > 0);
 }
 
-/* Shopify-butiker (Swegolf, Plikt Golf m.fl.) lämnar ut produktdata som JSON i
+/* Shopify-butiker (Plikt Golf, Golfexperten m.fl.) lämnar ut produktdata som JSON i
    stället för JSON-LD — både för en produktsida och för en hel kategorisida. */
 async function readShopify(url) {
   const api = /\/collections\//.test(url) ? url.replace(/\/?$/, "") + "/products.json?limit=250"

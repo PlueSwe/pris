@@ -1,4 +1,4 @@
-# Fyndguiden — prisjämförelse (skor & Mac-datorer)
+# Fyndguiden — prisjämförelse (löparskor & Mac-datorer)
 
 En statisk sajt som jämför priser på Hoka Clifton-löparskor och Apple Mac-datorer,
 med leverans inom Sverige/EU. Deployas automatiskt till FTP en gång per dygn via GitHub Actions.
@@ -62,7 +62,7 @@ Varje steg kontrollerar något det föregående inte ser.
 | Steg | Skript | Vad det kontrollerar | Vad det rättar |
 |---|---|---|---|
 | 1. Priser | `scripts/update-prices.mjs` | butikens pris för raden | priset, om ändringen är rimlig |
-| 2. Lager | `scripts/lagerkontroll.mjs` | att varan finns i **rätt storlek/loft** | lagerstatusen på raden |
+| 2. Lager | `scripts/lagerkontroll.mjs` | att varan finns i **rätt storlek** | lagerstatusen på raden |
 | 3. Granskning | `scripts/granskning.mjs` | texten runt priset och startsidans siffror | utgångna kampanjer, ordinariepriser, startsidan |
 
 ```bash
@@ -76,12 +76,12 @@ node scripts/granskning.mjs --torrkor
 ### Varför tre steg
 
 Ett rätt pris på fel vara är fortfarande fel. Prisroboten läser butikens
-pris och kan inte se att skon är slut i 41⅓ eller att wedgen saknas i 52° —
+pris och kan inte se att skon är slut i 41⅓ —
 sidan och priset finns kvar. Och ingen av dem märker att en kampanjetikett
 som sa "t.o.m. 30/11" fortfarande står kvar i december.
 
-**Steg 2** läser butikernas egna variantlistor (Shopify-variantdata, Golf
-Brothers variantblock, Dormys lagersaldo, JSON-LD `hasVariant`) och jämför
+**Steg 2** läser butikernas egna variantlistor (Shopify-variantdata,
+Shop4Runners, Alltricks, JSON-LD `hasVariant`) och jämför
 med vad raden påstår. Säger butiken något annat än sidan rättas raden, och
 ändringen hamnar i rapporten. Butiker vars variantlista inte går att läsa
 maskinellt redovisas under **GÅR INTE ATT KONTROLLERA MASKINELLT** — de står
@@ -99,11 +99,12 @@ rapporteras under **KRÄVER ATT NÅGON SKRIVER OM TEXTEN**.
 Rapporten från alla tre steg ligger i körningens sammanfattning och sparas
 som artefakt i 30 dagar.
 
-Butiker som **inte** går att läsa per variant i dag, och alltså står på
-handkoll: 21run, SportsShoes, HOKA:s egna butiker och All4Golf. All4Golf visar
-sina loft med `data-cy="variant-label"`, men texten säger bara om loftet går
-att välja i *någon* kombination — inte om just vår kombination finns, så den
-läses medvetet inte automatiskt.
+Butiker som **inte** går att läsa per storlek i dag, och alltså står på
+handkoll: 21run, SportsShoes och HOKA:s egna butiker.
+
+**Sidor som tagits bort 2026-12-31** på beställning: Samsung Galaxy Book,
+Srixon-golfbollar och Titleist Vokey-wedgar. De ligger kvar i git-historiken
+(`git show b57242b:public/wedgar.html` och motsvarande) om de ska tillbaka.
 
 ### Lägga till en butik i variantkontrollen
 
